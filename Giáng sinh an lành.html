@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Giáng sinh an lành</title>
+<meta name="claude:search" content="Trang chúc mừng Giáng sinh bằng tiếng Việt: một cây thông Noel có đèn nhấp nháy, tuyết rơi trên nền trời đêm. Bấm vào các quả châu trên cây hoặc nút để đổi lời chúc, có thể nhập tên người nhận để cá nhân hóa. Giống một thiệp Noel điện tử.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Dancing+Script:wght@700&display=swap">
+<style>
+:root{
+  color-scheme: dark;
+  --night:#0d2236; --night2:#16385a; --pine:#1d5c40; --pine2:#2a7a55;
+  --snow:#f2f7fb; --gold:#f4c44e; --red:#d9473f; --muted:#b4c7d8;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0; min-height:100vh;
+  background:linear-gradient(180deg,var(--night) 0%,var(--night2) 100%) fixed;
+  color:var(--snow);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  display:flex; flex-direction:column; align-items:center;
+  padding:24px 16px 40px; overflow-x:hidden;
+}
+#snow{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0}
+main{position:relative; z-index:1; width:100%; max-width:520px; display:flex; flex-direction:column; align-items:center}
+h1{
+  font-family:"Dancing Script","Segoe Script",cursive;
+  font-size:clamp(2.6rem,10vw,4rem); line-height:1.1; margin:8px 0 0; text-align:center;
+  color:var(--snow); text-shadow:0 0 24px rgba(244,196,78,.35);
+}
+.sub{margin:6px 0 0; color:var(--muted); text-align:center}
+svg{width:min(78vw,340px); height:auto; margin-top:12px; overflow:visible}
+.light{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.star{animation:glow 3s ease-in-out infinite; transform-origin:150px 22px}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 4px var(--gold))}50%{filter:drop-shadow(0 0 14px var(--gold))}}
+.ball{cursor:pointer; transition:transform .2s; transform-box:fill-box; transform-origin:center}
+.ball:hover,.ball:focus-visible{transform:scale(1.3); outline:none}
+.ball:focus-visible circle:first-child{stroke:var(--snow); stroke-width:2}
+.card{
+  width:100%; margin-top:20px; padding:22px 22px 20px;
+  background:rgba(8,22,36,.72); border:1px solid rgba(244,196,78,.45); border-radius:14px;
+  text-align:center; backdrop-filter:blur(4px);
+}
+#wish{margin:0; font-size:1.15rem; line-height:1.6; min-height:5.2em; display:flex; align-items:center; justify-content:center}
+.row{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; justify-content:center}
+input{
+  flex:1 1 160px; min-width:0; padding:11px 14px; border-radius:10px;
+  border:1px solid rgba(180,199,216,.5); background:rgba(255,255,255,.07); color:var(--snow); font:inherit;
+}
+input::placeholder{color:var(--muted)}
+button.cta{
+  padding:11px 20px; border:0; border-radius:10px; background:var(--gold); color:#2a1d00;
+  font:inherit; font-weight:600; cursor:pointer;
+}
+button.cta:hover{filter:brightness(1.08)}
+input:focus-visible,button.cta:focus-visible{outline:2px solid var(--snow); outline-offset:2px}
+.fade{animation:in .5s ease}
+@keyframes in{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+.to{font-family:"Dancing Script","Segoe Script",cursive;font-size:clamp(1.7rem,6vw,2.3rem);color:var(--gold);margin:4px 0 0;text-align:center}
+.sway{animation:sway 6s ease-in-out infinite;transform-origin:150px 346px}
+@keyframes sway{0%,100%{transform:rotate(-.9deg)}50%{transform:rotate(.9deg)}}
+.halo{animation:pulse 4s ease-in-out infinite;transform-origin:150px 190px}
+@keyframes pulse{0%,100%{opacity:.6;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+.garland2{animation:dash 1.5s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.ball circle:first-child{filter:drop-shadow(0 0 3px rgba(255,255,255,.45))}
+.shoot{position:fixed;top:8%;left:-10%;width:120px;height:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;z-index:0;animation:shoot 7s linear infinite}
+@keyframes shoot{0%{transform:translate(0,0) rotate(25deg);opacity:0}4%{opacity:1}14%{transform:translate(70vw,32vw) rotate(25deg);opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.light,.star,.fade,.sway,.halo,.garland2,.shoot{animation:none}.light{opacity:.9}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<i class="shoot" aria-hidden="true"></i>
+<main>
+  <h1>Giáng sinh an lành</h1>
+  <p class="to" id="to">Gửi Hiền Hồ</p>
+  <p class="sub">Bấm vào các quả châu trên cây để nhận lời chúc</p>
+
+  <svg viewBox="0 0 300 360" role="img" aria-label="Cây thông Noel có đèn và quả châu">
+    <defs><radialGradient id="hg"><stop offset="0" stop-color="#f4c44e" stop-opacity=".35"/><stop offset="1" stop-color="#f4c44e" stop-opacity="0"/></radialGradient></defs>
+    <circle class="halo" cx="150" cy="190" r="165" fill="url(#hg)"/>
+    <g class="sway">
+    <rect x="128" y="300" width="44" height="46" rx="3" fill="#6b4a2e"/>
+    <polygon points="150,150 35,305 265,305" fill="#1d5c40"/>
+    <polygon points="150,85 55,215 245,215" fill="#24694a"/>
+    <polygon points="150,28 82,135 218,135" fill="#2a7a55"/>
+    <polygon points="150,150 35,305 150,305" fill="#000" opacity=".14"/>
+    <polygon points="150,85 55,215 150,215" fill="#000" opacity=".14"/>
+    <polygon points="150,28 82,135 150,135" fill="#000" opacity=".14"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M52,282 Q150,320 248,282 M75,196 Q150,228 225,196 M100,120 Q150,148 200,120" stroke="#f4c44e" stroke-width="2.5" opacity=".9"/>
+      <path class="garland2" d="M52,282 Q150,320 248,282 M75,196 Q150,228 225,196 M100,120 Q150,148 200,120" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 16"/>
+    </g>
+    <g id="lights"></g>
+    <g id="balls"></g>
+    <polygon class="star" points="150,4 156,19 172,19 159,28 164,44 150,34 136,44 141,28 128,19 144,19" fill="#f4c44e"/>
+    </g>
+    <ellipse cx="150" cy="350" rx="125" ry="8" fill="#f2f7fb" opacity=".85"/>
+    <rect x="52" y="322" width="38" height="26" rx="2" fill="#d9473f"/><rect x="68" y="322" width="6" height="26" fill="#f4c44e"/>
+    <rect x="205" y="316" width="34" height="32" rx="2" fill="#8fd3ff"/><rect x="219" y="316" width="6" height="32" fill="#f2f7fb"/>
+    <rect x="95" y="334" width="26" height="14" rx="2" fill="#f4c44e"/>
+  </svg>
+
+  <section class="card" aria-live="polite">
+    <p id="wish" class="fade">Chúc bạn một mùa Giáng sinh ấm áp bên những người thương yêu.</p>
+    <div class="row">
+      <input id="name" type="text" maxlength="30" value="Hiền Hồ" placeholder="Tên người nhận (tùy chọn)" aria-label="Tên người nhận">
+      <button class="cta" id="next" type="button">Lời chúc khác</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var wishes=[
+    "Chúc bạn một mùa Giáng sinh ấm áp bên những người thương yêu.",
+    "Chúc bình an đến với mọi nhà, niềm vui đến với mọi người.",
+    "Mong năm mới mang đến sức khỏe, may mắn và thật nhiều nụ cười.",
+    "Giáng sinh này, chúc bạn có đủ thời gian để nghỉ ngơi và yêu thương.",
+    "Chúc mọi điều bạn ước dưới cây thông đêm nay đều thành hiện thực.",
+    "Chúc bạn một đêm Noel lấp lánh, đầy ắp tiếng cười và những cái ôm.",
+    "Cảm ơn vì đã luôn ở đây. Chúc bạn Giáng sinh vui vẻ và năm mới bình an.",
+    "Chúc gia đình bạn một mùa lễ hội hạnh phúc và trọn vẹn."
+  ];
+  var wishEl=document.getElementById("wish"), nameEl=document.getElementById("name"), idx=0;
+  function show(i){
+    idx=i%wishes.length;
+    var n=nameEl.value.trim();
+    var w=wishes[idx];
+    wishEl.textContent=n?n+" ơi, "+w.charAt(0).toLowerCase()+w.slice(1):w;
+    document.getElementById("to").textContent=n?"Gửi "+n:"Gửi bạn";
+    wishEl.classList.remove("fade"); void wishEl.offsetWidth; wishEl.classList.add("fade");
+  }
+  document.getElementById("next").addEventListener("click",function(){show(idx+1)});
+  nameEl.addEventListener("input",function(){show(idx)});
+  show(0);
+
+  var NS="http://www.w3.org/2000/svg";
+  function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+
+  // đèn nhấp nháy
+  var lights=document.getElementById("lights"), cols=["#f4c44e","#ff7a6b","#8fd3ff","#fff4c2"];
+  for(var i=0;i<72;i++){
+    var y=45+Math.random()*250, hw=Math.min(118,(y-22)*.44)*.88;
+    var x=150+(Math.random()*2-1)*hw;
+    var c=el("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:2.6,fill:cols[i%4],"class":"light"});
+    c.style.animationDelay=(Math.random()*2.4).toFixed(2)+"s";
+    lights.appendChild(c);
+  }
+
+  // quả châu bấm được
+  var balls=document.getElementById("balls");
+  [[150,95,"#d9473f"],[122,160,"#f4c44e"],[180,168,"#8fd3ff"],[92,238,"#d9473f"],[150,230,"#f4c44e"],[208,246,"#8fd3ff"],[120,285,"#8fd3ff"],[184,288,"#d9473f"]]
+  .forEach(function(b,i){
+    var g=el("g",{"class":"ball",tabindex:0,role:"button","aria-label":"Lời chúc "+(i+1)});
+    g.appendChild(el("circle",{cx:b[0],cy:b[1],r:10,fill:b[2]}));
+    g.appendChild(el("circle",{cx:b[0]-3,cy:b[1]-3,r:2.6,fill:"#fff",opacity:.7}));
+    g.addEventListener("click",function(){show(i)});
+    g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();show(i)}});
+    balls.appendChild(g);
+  });
+
+  // tuyết rơi
+  var cv=document.getElementById("snow"), ctx=cv.getContext("2d"), W,H,flakes=[];
+  var still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+  size(); addEventListener("resize",size);
+  for(var j=0;j<90;j++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.2+.6,v:Math.random()*.8+.3,p:Math.random()*6});
+  function draw(){
+    ctx.clearRect(0,0,W,H); ctx.fillStyle="rgba(242,247,251,.85)";
+    flakes.forEach(function(f){
+      if(!still){f.y+=f.v;f.p+=.01;f.x+=Math.sin(f.p)*.4;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}}
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();
+    });
+    if(!still)requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
